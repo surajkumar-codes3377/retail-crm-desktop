@@ -1,0 +1,11 @@
+{
+  "name": "samsung-store-crm",
+  "version": "1.0.0",
+  "description": "Samsung Store CRM — standalone desktop app (Electron + Express + MySQL).",
+  "author": "Samsung Store CRM",
+  "main": "electron/main.js",
+  "private": true,
+  "allowScripts": {
+    "electron": true
+  }
+}

@@ -1,0 +1,445 @@
+/* =========================================================
+   style.css — Samsung Store CRM
+   Brand palette:
+     --samsung-blue    #1428A0  (primary)
+     --samsung-sky     #00A9E0  (secondary accent)
+     backgrounds       #FFFFFF / #F5F5F5
+   Typography: Inter (stand-in for Samsung Sharp Sans)
+   ========================================================= */
+
+:root {
+    --samsung-blue: #1428A0;
+    --samsung-blue-dark: #0d1c73;
+    --samsung-sky: #00A9E0;
+    --bg: #F5F5F5;
+    --surface: #FFFFFF;
+    --text: #1a1a1a;
+    --text-muted: #6b7280;
+    --border: #e5e7eb;
+    --green: #16a34a;
+    --green-bg: #dcfce7;
+    --gray: #6b7280;
+    --gray-bg: #f1f2f4;
+    --red: #dc2626;
+    --red-bg: #fee2e2;
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
+    --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.10);
+    --shadow-lg: 0 12px 40px rgba(0, 0, 0, 0.18);
+    --radius: 12px;
+    --radius-sm: 8px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* When a modal is open, lock page scroll so wheel/trackpad/scrollbar
+   input can't leak through to the page behind the overlay. */
+body.modal-open {
+    overflow: hidden;
+}
+
+/* ============ HEADER ============ */
+.app-header {
+    background: var(--samsung-blue);
+    color: #fff;
+    padding: 16px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: var(--shadow-md);
+}
+.brand { display: flex; align-items: baseline; gap: 12px; }
+.wordmark {
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+}
+.subtitle {
+    font-size: 14px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.85);
+    letter-spacing: 0.5px;
+}
+.status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.15);
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 500;
+}
+.status-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--samsung-sky);
+    box-shadow: 0 0 0 3px rgba(0, 169, 224, 0.3);
+}
+
+/* ============ MAIN ============ */
+.app-main {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 28px 32px 60px;
+}
+
+/* ============ DASHBOARD ============ */
+.dashboard {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 24px;
+}
+.summary-card {
+    background: var(--surface);
+    border-radius: var(--radius);
+    padding: 20px 22px;
+    box-shadow: var(--shadow-sm);
+    border-left: 4px solid var(--samsung-blue);
+}
+.summary-number {
+    font-size: 34px;
+    font-weight: 800;
+    color: var(--samsung-blue);
+    line-height: 1.1;
+}
+.summary-label {
+    margin-top: 4px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-muted);
+}
+
+/* ============ TOOLBAR ============ */
+.toolbar {
+    background: var(--surface);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+}
+.toolbar-filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 14px;
+}
+.field { display: flex; flex-direction: column; gap: 5px; }
+.field label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+}
+.field input, .field select {
+    padding: 9px 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    font-family: inherit;
+    background: #fff;
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+.field input:focus, .field select:focus {
+    outline: none;
+    border-color: var(--samsung-sky);
+    box-shadow: 0 0 0 3px rgba(0, 169, 224, 0.18);
+}
+#searchInput { min-width: 240px; }
+#budgetMin, #budgetMax { width: 110px; }
+.toolbar-actions { display: flex; gap: 12px; }
+
+/* ============ BUTTONS ============ */
+.btn {
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 10px 18px;
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: background 0.15s, box-shadow 0.15s, transform 0.05s;
+    white-space: nowrap;
+}
+.btn:active { transform: translateY(1px); }
+.btn-primary { background: var(--samsung-blue); color: #fff; }
+.btn-primary:hover { background: var(--samsung-blue-dark); }
+.btn-secondary {
+    background: #fff;
+    color: var(--samsung-blue);
+    border-color: var(--samsung-blue);
+}
+.btn-secondary:hover { background: rgba(20, 40, 160, 0.06); }
+.btn-ghost {
+    background: transparent;
+    color: var(--text-muted);
+    border-color: var(--border);
+}
+.btn-ghost:hover { background: var(--bg); color: var(--text); }
+.btn-danger { background: var(--red); color: #fff; }
+.btn-danger:hover { background: #b91c1c; }
+
+/* ============ TABLE ============ */
+.table-wrap {
+    background: var(--surface);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+}
+.customer-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+.customer-table thead th {
+    text-align: left;
+    padding: 14px 16px;
+    background: #fafbfc;
+    color: var(--text-muted);
+    font-weight: 600;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+}
+.customer-table th.sortable { cursor: pointer; user-select: none; }
+.customer-table th.sortable:hover { color: var(--samsung-blue); }
+.sort-arrow { margin-left: 6px; font-size: 11px; opacity: 0.7; }
+.customer-table tbody td {
+    padding: 13px 16px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+}
+.customer-table tbody tr:last-child td { border-bottom: none; }
+.customer-table tbody tr:hover { background: rgba(0, 169, 224, 0.06); }
+.cell-name { font-weight: 600; }
+.cell-budget { font-variant-numeric: tabular-nums; }
+.cell-remarks {
+    max-width: 220px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: var(--text-muted);
+    cursor: help;
+}
+.col-actions { text-align: right; }
+.cell-actions { text-align: right; white-space: nowrap; }
+
+/* ============ INTERESTED PILLS ============ */
+.pill {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1;
+}
+.pill-yes { background: var(--green-bg); color: var(--green); }
+.pill-maybe { background: var(--gray-bg); color: var(--gray); }
+.pill-no { background: var(--red-bg); color: var(--red); }
+.pill-purchased { background: #e0e7ff; color: var(--samsung-blue); }
+
+/* ============ ROW ACTION BUTTONS ============ */
+.icon-btn {
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: #fff;
+    cursor: pointer;
+    margin-left: 6px;
+    transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+.icon-btn-edit:hover { border-color: var(--samsung-blue); color: var(--samsung-blue); }
+.icon-btn-delete:hover { border-color: var(--red); color: var(--red); }
+
+/* ============ EMPTY STATE ============ */
+.empty-state {
+    padding: 48px 20px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 15px;
+    font-weight: 500;
+}
+
+/* ============ MODALS ============ */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 100;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    animation: overlayIn 0.18s ease-out;
+}
+.modal-overlay[hidden] { display: none; }
+@keyframes overlayIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+.modal {
+    background: var(--surface);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-lg);
+    width: 100%;
+    max-width: 500px;
+    max-height: 85vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    margin: auto;
+    animation: modalIn 0.18s ease-out;
+}
+.modal-sm { max-width: 440px; }
+@keyframes modalIn {
+    from { opacity: 0; transform: translateY(12px) scale(0.96); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 22px 28px;
+    border-bottom: 1px solid var(--border);
+    flex-shrink: 0;
+}
+.modal-header h2 {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--samsung-blue);
+}
+.modal-close {
+    background: none;
+    border: none;
+    font-size: 28px;
+    line-height: 1;
+    color: var(--text-muted);
+    cursor: pointer;
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s, color 0.15s;
+}
+.modal-close:hover { background: var(--bg); color: var(--text); }
+.modal-body { padding: 22px 28px; color: var(--text); }
+
+/* The <form> is a direct flex child of .modal and must itself become a
+   flex column so its inner .form-grid can grow/shrink and scroll.
+   Without this, .form-grid { flex:1 } has no constrained parent height. */
+#customerForm {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+}
+
+/* Scrollable content area between header and footer.
+   flex:1 lets it fill remaining space; min-height:0 lets it shrink below
+   its content height so overflow-y actually triggers a scrollbar. */
+.form-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 26px 28px;
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+.form-field { display: flex; flex-direction: column; gap: 6px; }
+.form-field-full { width: 100%; }
+.form-field label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+}
+.form-field .req { color: var(--red); font-weight: 700; }
+.form-field input, .form-field select, .form-field textarea {
+    height: 42px;
+    padding: 0 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 14px;
+    font-family: inherit;
+    color: var(--text);
+    background: #fff;
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+.form-field textarea {
+    height: auto;
+    min-height: 88px;
+    padding: 10px 12px;
+    resize: vertical;
+    line-height: 1.5;
+}
+.form-field input:focus, .form-field select:focus, .form-field textarea:focus {
+    outline: none;
+    border-color: var(--samsung-blue);
+    box-shadow: 0 0 0 3px rgba(20, 40, 160, 0.15);
+}
+/* Custom-styled dropdown (replaces default browser select chrome) */
+.form-field select {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    padding-right: 38px;
+    cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%231428A0' d='M6 8 0 2l1.4-1.4L6 5.2 10.6.6 12 2z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+}
+.form-field input.invalid { border-color: var(--red); }
+.error-msg { font-size: 12px; color: var(--red); min-height: 14px; }
+
+.modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    padding: 18px 28px;
+    border-top: 1px solid var(--border);
+    flex-shrink: 0;
+}
+
+
+/* ============ RESPONSIVE ============ */
+@media (max-width: 900px) {
+    .dashboard { grid-template-columns: repeat(2, 1fr); }
+    .app-main { padding: 20px 16px 48px; }
+    .app-header { padding: 14px 16px; }
+    .toolbar { flex-direction: column; align-items: stretch; }
+    .toolbar-actions { justify-content: flex-end; }
+    .table-wrap { overflow-x: auto; }
+}
+@media (max-width: 520px) {
+    .dashboard { grid-template-columns: 1fr; }
+    .wordmark { font-size: 22px; letter-spacing: 3px; }
+    #searchInput { min-width: 0; width: 100%; }
+    .field { flex: 1; }
+}
+

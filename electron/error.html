@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Samsung Store CRM</title>
+    <style>
+        :root { --samsung-blue: #1428a0; }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: "Segoe UI", Inter, system-ui, sans-serif;
+            background: #f4f5f7;
+            color: #1b1b1b;
+        }
+        .card {
+            max-width: 620px;
+            width: calc(100% - 48px);
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
+            padding: 40px;
+            text-align: center;
+        }
+        .wordmark {
+            font-weight: 800;
+            letter-spacing: 1px;
+            color: var(--samsung-blue);
+            font-size: 22px;
+        }
+        .icon { font-size: 54px; margin: 12px 0 4px; }
+        h1 { font-size: 22px; margin: 8px 0 4px; }
+        p { color: #444; line-height: 1.55; }
+        .detail {
+            margin-top: 18px;
+            background: #fbeaea;
+            border: 1px solid #f2c2c2;
+            color: #8a1f1f;
+            border-radius: 10px;
+            padding: 12px 14px;
+            font-family: Consolas, "Courier New", monospace;
+            font-size: 13px;
+            word-break: break-word;
+            text-align: left;
+        }
+        ul { text-align: left; color: #444; line-height: 1.7; }
+        .actions { margin-top: 24px; }
+        button {
+            background: var(--samsung-blue);
+            color: #fff;
+            border: none;
+            border-radius: 999px;
+            padding: 12px 26px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        button:hover { background: #0f1f7a; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="wordmark">SAMSUNG</div>
+        <div class="icon">🔌</div>
+        <h1>Can't connect to the database</h1>
+        <p>
+            The Samsung Store CRM started, but it couldn't reach your MySQL
+            database. Your data is safe — the app just needs the database to be
+            available.
+        </p>
+
+        <div class="detail" id="detail">Waiting for error details…</div>
+
+        <p style="margin-top:22px;"><strong>Things to check:</strong></p>
+        <ul>
+            <li>Is your MySQL server running?</li>
+            <li>Are the credentials in <code>server\.env</code> correct?</li>
+            <li>Does the <code>samsung_crm</code> database exist?</li>
+        </ul>
+
+        <div class="actions">
+            <button id="retryBtn" type="button">Retry</button>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            var params = new URLSearchParams(window.location.search);
+            var reason = params.get('reason');
+            var el = document.getElementById('detail');
+            el.textContent = reason ? ('Details: ' + reason) : 'No additional error details were provided.';
+            document.getElementById('retryBtn').addEventListener('click', function () {
+                // Reloading re-attempts loading the app URL after the user
+                // has (presumably) started MySQL.
+                window.location.href = 'http://localhost:' + (params.get('port') || '3000') + '/';
+            });
+        })();
+    </script>
+</body>
+</html>
